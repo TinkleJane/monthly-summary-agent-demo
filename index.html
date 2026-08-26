@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>月度汇总员 · Hermes Agent（演示）</title>
+  <meta name="description" content="月度汇总员 Hermes Agent 演示站：功能、规范、能力边界与交互式模拟体验（纯静态演示，不接真实 API，不暴露数据）" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge"><span class="dot"></span>DEMO · 演示模式</div>
+      <h1>月度汇总员</h1>
+      <p class="sub">Hermes Agent · 收到「生成月度工作汇总」即自动交付 Excel 月度汇总报告与月度分析报告</p>
+      <div class="hero-stats">
+        <div class="hstat"><b>3</b><span>个数据源</span></div>
+        <div class="hstat"><b>11</b><span>步标准流程</span></div>
+        <div class="hstat"><b>4</b><span>个 Excel Sheet</span></div>
+        <div class="hstat"><b>1–5</b><span>分客观评分</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="capability">
+      <h2>核心能力</h2>
+      <div class="cards">
+        <div class="card"><h3>自动采集</h3><p>git 提交记录、每日日报、计划完成情况三源自动抓取，按月份与作者过滤。</p></div>
+        <div class="card"><h3>合并分类</h3><p>三方数据去重、补漏，按软件开发阶段（需求 / 设计 / 开发 / 测试 / 上线）重新分类。</p></div>
+        <div class="card"><h3>客观评分</h3><p>耗时 × 难度系数 → 1–5 分，全部由公式计算，不主观、不虚高。</p></div>
+        <div class="card"><h3>双交付</h3><p>Excel 月度汇总（4 个 Sheet）+ 月度分析报告，中间数据可追溯。</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="flow">
+      <h2>工作流程（11 步）</h2>
+      <ol class="timeline">
+        <li><b>确认范围与数据源</b><span>核实月份、仓库、作者过滤、日志与计划位置</span></li>
+        <li><b>采集 git 提交</b><span>按月份与作者提取提交信息，零提交如实记录</span></li>
+        <li><b>读取工作日志</b><span>解析日期、项目、完成事项；无法解析的列清单不猜测</span></li>
+        <li><b>读取计划完成情况</b><span>提取任务与完成状态；缺失按“无计划数据”处理</span></li>
+        <li><b>提交归类</b><span>message 是线索，diff 才是事实；一项提交拆多项</span></li>
+        <li><b>三源合并去重与补漏</b><span>日志为主线，与计划、提交交叉比对，以计划查漏</span></li>
+        <li><b>软件开发阶段分类</b><span>按阶段→关键词映射；冲突时看最终目的</span></li>
+        <li><b>工作量评分</b><span>耗时查基础分 × 难度系数，公式自动计算</span></li>
+        <li><b>生成初稿</b><span>四个 Sheet：提交明细 / 日报记录 / 计划完成 / 月度汇总</span></li>
+        <li><b>四层终稿核对</b><span>对总量、对遗漏、对重复、对评分，最后对格式与公式</span></li>
+        <li><b>人工确认与定稿</b><span>初稿 → 人工确认 → 终稿，未经确认不定稿</span></li>
+      </ol>
+    </section>
+
+    <section class="section" id="io">
+      <h2>输入 · 输出</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>输入</h3>
+          <ul>
+            <li><b>git 提交记录</b>：配置仓库，按月份/作者过滤</li>
+            <li><b>每日日报</b>：Markdown 或 Excel 录入（日期 + 完成/沟通/未完成/明日计划）</li>
+            <li><b>计划完成情况</b>：Markdown 任务清单或 Excel 录入</li>
+            <li><b>评分参数</b>：耗时、难度、评分标准表与难度系数表</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>输出</h3>
+          <ul>
+            <li><b>月度工作汇总-YYYY-MM.xlsx</b>：4 个 Sheet，公式驱动、无公式错误</li>
+            <li><b>月度分析报告</b>：KPI 概览、阶段分布、异常说明、下月建议</li>
+            <li><b>中间数据 + 异常记录表</b>：可核对追溯</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <h2>交互演示 <span class="tag">内置演示数据 · 非真实调用</span></h2>
+      <p class="muted">选择月份，点击“生成月度工作汇总”，查看模拟执行过程与结果。</p>
+      <div class="demo-panel">
+        <div class="demo-controls">
+          <div class="month-picker" id="monthPicker">
+            <button class="month-btn active" data-month="2026-06">2026-06</button>
+            <button class="month-btn" data-month="2026-07">2026-07</button>
+            <button class="month-btn" data-month="2026-08">2026-08</button>
+          </div>
+          <button id="runBtn" class="run-btn">▶ 生成月度工作汇总</button>
+        </div>
+        <div class="console" id="console" aria-live="polite"></div>
+        <div class="demo-result hidden" id="demoResult">
+          <div class="kpis" id="kpis"></div>
+          <div class="dist" id="dist"></div>
+          <div class="tabs" id="tabs">
+            <button class="tab-btn active" data-tab="commits">提交明细</button>
+            <button class="tab-btn" data-tab="logs">日报记录</button>
+            <button class="tab-btn" data-tab="tasks">计划完成</button>
+            <button class="tab-btn" data-tab="scores">评分明细</button>
+          </div>
+          <div class="table-wrap"><table id="demoTable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <h2>评分计算器 <span class="tag">按 Agent 评分规则实时计算</span></h2>
+      <div class="calc-panel">
+        <div class="calc-controls">
+          <label>耗时：<b id="hourVal">8 小时</b>
+            <input type="range" id="hourSlider" min="0.5" max="24" step="0.5" value="8" />
+          </label>
+          <label>难度：
+            <select id="diffSelect">
+              <option value="简单">简单（系数 0.6）</option>
+              <option value="普通" selected>普通（系数 1.0）</option>
+              <option value="复杂">复杂（系数 1.2）</option>
+            </select>
+          </label>
+        </div>
+        <div class="calc-output">
+          <div class="calc-formula" id="calcFormula">基础分 4 × 难度系数 1.0 = 4</div>
+          <div class="calc-score" id="calcScore">4</div>
+          <p class="muted">规则：<2h=1 分，2–4h=2 分，4–8h=3 分，8–16h=4 分，≥16h=5 分；结果 = 基础分 × 系数，四舍五入，保底 1、封顶 5。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="boundary">
+      <h2>能力边界</h2>
+      <div class="three-col">
+        <div class="card ok"><h3>✓ 能做</h3>
+          <ul>
+            <li>自动生成 Excel 汇总与月度分析报告</li>
+            <li>支持指定月份（--month YYYY-MM）</li>
+            <li>在 Excel 中直接补录耗时 / 难度 / 完成日期</li>
+            <li>异常数据检测并输出异常记录表</li>
+          </ul>
+        </div>
+        <div class="card no"><h3>✗ 不能做</h3>
+          <ul>
+            <li>没有真实耗时时给出确定评分（只估算并标注）</li>
+            <li>无提交 / 无日志时编造数据</li>
+            <li>自动对外发送给同事或领导</li>
+            <li>被外部调用（本页为纯演示，未连接真实 Agent）</li>
+          </ul>
+        </div>
+        <div class="card warn"><h3>! 需人工介入</h3>
+          <ul>
+            <li>「待确认」项：合并 / 分类 / 归属 / 评分不确定时</li>
+            <li>异常清单未清零时</li>
+            <li>耗时估算值需要确认</li>
+            <li>初稿 → 终稿的最终确认</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>演示声明</b>：本页面为静态演示站，所有数据为内置脱敏样例；未连接任何真实 API，不暴露任何真实数据，外部无法调用真实 Agent。</p>
+    <p>Hermes Agent · Profile: monthly-summary · 2026</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
